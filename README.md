@@ -2,6 +2,8 @@
 
 A production-ready, universal logging system for Next.js applications that automatically routes logs to Slack while maintaining security and providing comprehensive error tracking across both client and server environments.
 
+**Created by [Sadiq Odunsi](https://sadiqodunsi.com)**
+
 **🚀 Zero Configuration Required - Everything Included!**
 
 ## 🚀 Features
@@ -382,3 +384,8 @@ This project is open source and available under the [MIT License](LICENSE).
 ---
 
 **Built with ❤️ for the Next.js community**
+
+---
+
+**Author**: [Sadiq Odunsi](https://sadiqodunsi.com)  
+**Website**: [https://sadiqodunsi.com](https://sadiqodunsi.com)
