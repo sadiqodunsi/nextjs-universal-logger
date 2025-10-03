@@ -1,10 +1,12 @@
 "use server";
 
 import fs from "fs";
-import { type BaseLogData } from "@/lib/logger";
+import { type BaseLogData } from "../logger";
 
 const stringifyLogData = (logData: BaseLogData): string => {
-  let message = `${logData.timestamp} [${logData.level.toUpperCase()}] ${logData.message}\n`;
+  let message = `${logData.timestamp} [${logData.level.toUpperCase()}] ${
+    logData.message
+  }\n`;
   if (logData.details) {
     message += `Details: ${JSON.stringify(logData.details, null, 2)}\n`;
   }
@@ -38,18 +40,17 @@ export const logToFile = async (logData: BaseLogData, error?: unknown) => {
 
     // Add rotation logic for large log files
     const stats = fs.statSync(logFile);
-    const maxSize = 10 * 1024 * 1024; // 10MB
+    const maxSize = 3 * 1024 * 1024; // 3MB
 
     if (stats.size > maxSize) {
-      const backupFile = `${logFile}.${new Date().toISOString().split("T")[0]}.log`;
+      const backupFile = `${logFile}.${
+        new Date().toISOString().split("T")[0]
+      }.log`;
       fs.renameSync(logFile, backupFile);
     }
 
     fs.appendFileSync(logFile, logEntry);
   } catch (fileError: unknown) {
-    // silently fail in production but log to console in development
-    if (process.env.NODE_ENV === "development") {
-      console.error("File logging failed:", logData, error, fileError);
-    }
+    console.error("File logging failed:", logData, error, fileError);
   }
 };

@@ -5,7 +5,7 @@ export {
   trackInfo,
   trackDebug,
   trackLog,
-} from "@/lib/logger/logger";
+} from "./logger";
 
 // Types
-export type { LogLevel, ErrorDetails, ErrorEntry, BaseLogData } from "@/lib/logger/logger";
+export type { LogLevel, ErrorDetails, ErrorEntry, BaseLogData } from "./logger";
